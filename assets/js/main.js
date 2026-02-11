@@ -25,7 +25,8 @@ operation.addEventListener("change", () => {
     add: "+",
     sub: "-",
     mul: "×",
-    trans: "ᵀ"
+    trans: "ᵀ",
+    gauss: "⇣"
   };
   opSymbol.textContent = map[operation.value];
 });
@@ -50,6 +51,15 @@ document.getElementById("calc").addEventListener("click", () => {
       case "trans":
         result = transposeMatrix(A);
         break;
+      case "gauss":
+      const resultGauss = gaussianElimination(A);
+      result = resultGauss.matrix;
+      resultEl.textContent =
+        "Passos:\n" +
+        resultGauss.steps.join("\n") +
+        "\n\nResultado:\n" +
+        formatMatrix(result);
+      return;
     }
 
     resultEl.textContent = formatMatrix(result);
@@ -58,4 +68,18 @@ document.getElementById("calc").addEventListener("click", () => {
   }
 });
 
+operation.addEventListener("change", () => {
+
+  if (operation.value === "gauss") {
+    matrixB.style.display = "none";
+    opSymbol.style.display = "none";
+  } else {
+    matrixB.style.display = "grid";
+    opSymbol.style.display = "block";
+  }
+
+});
+
 updateMatrices();
+
+
